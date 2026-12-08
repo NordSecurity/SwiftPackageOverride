@@ -26,6 +26,8 @@ For example:
 
 Attempts to override a package which is not present as a dependency of the project will cause `swift-package-override` to return an error. If an optional override is specified, then the absence of a dependency is only treated as a warning.
 
+If the `Package.resolved` file in the package directory pins an overridden package to a branch, and the override is a full 40-character commit hash, `set` changes the pinned revision to the override commit before it edits the package. This keeps `set` working when the pinned commit no longer exists, for example after a force push to the branch. Version pins do not change. `clear` does not restore the previous pin.
+
 ## Configuration
 
 `swift-package-override` is configured using configuration files in a `.swiftpm_override` directory at the root level of a project:
