@@ -1,3 +1,7 @@
+## 0.7.1
+- Fix `set` when `Package.resolved` pins an overridden package to a branch commit that no longer exists, for example after a force push
+- Fix `set` skipping an optional package override when its branch pin in `Package.resolved` no longer exists
+
 ## 0.7.0
 - Create a checkouts symlink for every overridden package, not only the last one, with `SWIFTPM_OVERRIDE_CONFIG__CREATE_CHECKOUTS_SYMLINK`
 - Verify the checkouts symlinks in `check` with `SWIFTPM_OVERRIDE_CONFIG__CREATE_CHECKOUTS_SYMLINK`
